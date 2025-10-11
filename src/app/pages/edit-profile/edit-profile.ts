@@ -3,6 +3,8 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { ToastrService } from 'ngx-toastr';
 import { Global } from '../../services/global';
+import { CountryService } from '../../services/country';
+
 
 @Component({
   selector: 'app-edit-profile',
@@ -14,8 +16,12 @@ import { Global } from '../../services/global';
 export class EditProfile implements OnInit {
   profileForm: FormGroup;
   apiUrl = 'https://full.faedg.com/public/api/client/profile/348';
+  countries: any[] = [];
+  selectedCountry: any;
 
- constructor(private fb: FormBuilder, private http: HttpClient, private toastr: ToastrService , private global : Global) {
+ constructor(private fb: FormBuilder, private http: HttpClient, private toastr: ToastrService , private global : Global,
+  private countryService: CountryService
+ ) {
     this.profileForm = this.fb.group({
       first_name: ['', Validators.required],
       last_name: ['', Validators.required],
@@ -24,10 +30,29 @@ export class EditProfile implements OnInit {
   }
 
   ngOnInit(): void {
-
-    this.loadProfile();
+  this.getCountries();
+    //this.loadProfile();
+    this.countryService.getCountries().subscribe(data => {
+      this.countries = data;
+    });
   }
-
+ getCountries(): void {
+  debugger;
+    this.countryService.getCountries().subscribe(
+      (data) => {
+         debugger;
+        this.countries = data;
+        if (this.countries.length > 0) {
+          debugger;
+          this.selectedCountry = this.countries[0].id;
+        }
+      },
+      (error) => {
+        console.error('Error fetching countries:', error);
+        this.toastr.error('Failed to load countries.', 'Error');
+      }
+    );
+  }
   loadProfile() {
     this.http.get<any>(this.apiUrl).subscribe(data => {
       this.profileForm.patchValue({
@@ -50,3 +75,4 @@ export class EditProfile implements OnInit {
     }
   }
 }
+

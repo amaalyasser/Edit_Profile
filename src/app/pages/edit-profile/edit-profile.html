@@ -22,6 +22,16 @@
   <div *ngIf="profileForm.get('email')?.invalid && profileForm.get('email')?.touched">
     Valid email is required
   </div>
-
+  <div>
+    <label for="country">Country:</label>
+    <select id="country" [(ngModel)]="selectedCountry" [ngModelOptions]="{standalone: true}">
+      <option [value]="null" disabled>Select a country</option>
+      <option *ngFor="let country of countries" [value]="country.id">{{ country.name }}</option>
+    </select>
+  </div>
   <button type="submit" [disabled]="profileForm.invalid">Update Profile</button>
 </form>
+
+<select [(ngModel)]="selectedCountry">
+  <option *ngFor="let country of countries" [value]="country.id">{{ country.name }}</option>
+</select>
