@@ -10,8 +10,7 @@ export class CountryService {
 
   constructor(private http: HttpClient) { }
 
-  getCountries(): Observable<any[]> {
-    debugger;
-    return this.http.get<any[]>(this.apiUrl);
-  }
+  getCountries(): Observable<{ data: any[] }> {
+  return this.http.get<{ data: any[] }>(this.apiUrl);
+}
 }

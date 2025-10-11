@@ -33,7 +33,7 @@ export class EditProfile implements OnInit {
   this.getCountries();
     //this.loadProfile();
     this.countryService.getCountries().subscribe(data => {
-      this.countries = data;
+      this.countries = data.data;
     });
   }
  getCountries(): void {
@@ -41,7 +41,7 @@ export class EditProfile implements OnInit {
     this.countryService.getCountries().subscribe(
       (data) => {
          debugger;
-        this.countries = data;
+        this.countries = data.data;
         if (this.countries.length > 0) {
           debugger;
           this.selectedCountry = this.countries[0].id;
